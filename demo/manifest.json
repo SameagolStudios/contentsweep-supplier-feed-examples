@@ -18,7 +18,7 @@
     "endpoint": "https://mcp.contentsweep.ai/v1/feeds/mcp/"
   },
   "skill": "supplier-feed-import",
-  "repository": "https://github.com/founder-sweep/contentsweep-supplier-feed-examples",
+  "repository": "https://github.com/SameagolStudios/contentsweep-supplier-feed-examples",
   "pricing": "Five trials per verified organization; $20/10 evaluations or $99/month/100. Completed rejections consume an evaluation; exact retries do not.",
   "scope": "Flat CSV/JSONL, approved mappings, 10 MiB, 50,000 records, 100 fields. No automatic destination writes.",
   "cases": [
