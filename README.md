@@ -85,13 +85,13 @@ These are owned synthetic examples. The current workflow replaces the October ve
 Install this skill in the intended project, then choose the coding agents you use:
 
 ```sh
-npx skills add founder-sweep/contentsweep-supplier-feed-examples --skill supplier-feed-import
+npx skills add SameagolStudios/contentsweep-supplier-feed-examples --skill supplier-feed-import
 ```
 
 For Claude Code, add the ContentSweep marketplace and install this product:
 
 ```sh
-claude plugin marketplace add founder-sweep/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
 claude plugin install contentsweep-supplier-feeds@contentsweep
 ```
 
