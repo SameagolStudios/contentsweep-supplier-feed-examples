@@ -17,7 +17,7 @@
       "name": "contentsweep-quality",
       "source": {
         "source": "github",
-        "repo": "founder-sweep/data-quality-gate-examples"
+        "repo": "SameagolStudios/data-quality-gate-examples"
       },
       "description": "Proven whole-file preflight for CRM imports, with continue, block and warning decisions. Repeatable demo catches a duplicate at row 12,002."
     },
@@ -25,7 +25,7 @@
       "name": "contentsweep-inspector",
       "source": {
         "source": "github",
-        "repo": "founder-sweep/production-readiness-inspector"
+        "repo": "SameagolStudios/production-readiness-inspector-examples"
       },
       "description": "Proven local Python/FastAPI release inspection and before/after handoffs. Repeatable demo resolves ten findings without source upload or execution."
     },
@@ -33,7 +33,7 @@
       "name": "contentsweep-schema-mapper",
       "source": {
         "source": "github",
-        "repo": "founder-sweep/contentsweep-schema-mapper"
+        "repo": "SameagolStudios/contentsweep-schema-mapper-examples"
       },
       "description": "Proven reviewed vendor mapping with exact identifiers and decimals, reusable transforms and drift stops. Includes a repeatable local MCP demo."
     },
@@ -41,7 +41,7 @@
       "name": "contentsweep-dag-doctor",
       "source": {
         "source": "github",
-        "repo": "founder-sweep/contentsweep-dag-doctor"
+        "repo": "SameagolStudios/contentsweep-dag-doctor"
       },
       "description": "Proven exported Airflow incident diagnosis with evidence-linked findings. Repeatable hosted and free local demos show executor mismatch and context stops."
     },
@@ -49,7 +49,7 @@
       "name": "contentsweep-deployment-fixer",
       "source": {
         "source": "github",
-        "repo": "founder-sweep/contentsweep-deployment-fixer"
+        "repo": "SameagolStudios/contentsweep-deployment-fixer"
       },
       "description": "Proven static FastAPI deployment assessments with file-linked blockers and support checks. Repeatable hosted and free local demos; no builds or AWS actions."
     }
