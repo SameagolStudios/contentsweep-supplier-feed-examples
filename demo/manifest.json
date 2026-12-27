@@ -28,7 +28,7 @@
   ],
   "campaign": "supplier-feeds-pilot",
   "fixtures_sha256": {
-    "N8N_GUIDE.md": "26dc29993e97180f91d8c53d4b8c187991fe9f1499281349002ff6479035bdbf",
+    "N8N_GUIDE.md": "98a902878db47994c85f78123b0ae25966a56f1225c19112f471b1f4d8bc521a",
     "drift.csv": "daf840c544e4612fe7722ef7bf5bd6e096d7ebf267015d5eef22317ae38f9e5c",
     "later.csv": "bce2719dcc79cef5d2d46299d1b278995426c9ca9fe2f078052ca81bc44c0753",
     "profile.json": "f6deff955f198daf6b7d8cd8ad55ab293ecabdf415dd9daf24f9a4690ffa7c83",
@@ -38,7 +38,7 @@
   "recorded_result": "passed deterministic MCP execution",
   "agent_run": "passed",
   "runner_sha256": "2376130d1534c3a3122eac183c1e01ec9da050de9ac6045b9d4c790bde572aae",
-  "expected_sha256": "a4331a9c8852ecebe0e55389db84f4830d581120fd0a8d9ec93c6025f4a265c4",
+  "expected_sha256": "d02e8c93e961db811c2f54c0a9e7605a8e3e1b1176b9bad7006d37585ed55a3c",
   "recorded_at": "2026-11-13T16:12:42.282753+00:00",
   "dependencies": {
     "python": ">=3.12",
