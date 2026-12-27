@@ -1,7 +1,7 @@
 {
   "name": "contentsweep",
   "owner": {
-    "name": "Content Sweep LLC",
+    "name": "Sameagol Studios",
     "email": "founder@sameagolstudios.com"
   },
   "metadata": {
@@ -33,7 +33,7 @@
       "name": "contentsweep-schema-mapper",
       "source": {
         "source": "github",
-        "repo": "SameagolStudios/contentsweep-schema-mapper-examples"
+        "repo": "SameagolStudios/schema-mapper-examples"
       },
       "description": "Proven reviewed vendor mapping with exact identifiers and decimals, reusable transforms and drift stops. Includes a repeatable local MCP demo."
     },
@@ -41,7 +41,7 @@
       "name": "contentsweep-dag-doctor",
       "source": {
         "source": "github",
-        "repo": "SameagolStudios/contentsweep-dag-doctor"
+        "repo": "SameagolStudios/dag-doctor"
       },
       "description": "Proven exported Airflow incident diagnosis with evidence-linked findings. Repeatable hosted and free local demos show executor mismatch and context stops."
     },
@@ -49,7 +49,7 @@
       "name": "contentsweep-deployment-fixer",
       "source": {
         "source": "github",
-        "repo": "SameagolStudios/contentsweep-deployment-fixer"
+        "repo": "SameagolStudios/deployment-fixer"
       },
       "description": "Proven static FastAPI deployment assessments with file-linked blockers and support checks. Repeatable hosted and free local demos; no builds or AWS actions."
     }
