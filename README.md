@@ -1,4 +1,6 @@
-# ContentSweep supplier-feed examples
+# Supplier Feeds examples
+
+[Sameagol Studios](https://sameagolstudios.com/imports) · [Setup guide](https://sameagolstudios.com/imports/docs) · [Sample run](https://sameagolstudios.com/imports/demo)
 
 <!-- contentsweep-proven-capability:begin -->
 > Reuse last week’s approved supplier mapping on this week’s delivery.
@@ -85,13 +87,13 @@ These are owned synthetic examples. The current workflow replaces the October ve
 Install this skill in the intended project, then choose the coding agents you use:
 
 ```sh
-npx skills add SameagolStudios/contentsweep-supplier-feed-examples --skill supplier-feed-import
+npx skills add SameagolStudios/supplier-feed-examples --skill supplier-feed-import
 ```
 
-For Claude Code, add the ContentSweep marketplace and install this product:
+For Claude Code, add the Sameagol Studios marketplace and install this product:
 
 ```sh
-claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/supplier-feed-examples
 claude plugin install contentsweep-supplier-feeds@contentsweep
 ```
 

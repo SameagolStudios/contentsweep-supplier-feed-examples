@@ -2,7 +2,7 @@
 
 The owner-approved November 8 workflow for existing n8n entry **20893** is [recurring-import-reviewed.n8n.json](recurring-import-reviewed.n8n.json). The candidate filename is an identical copy. Owner approval and publication of these examples do not establish acceptance into n8n’s template library.
 
-This manual workflow checks each CSV against an approved ContentSweep profile, stops changed structures or rejected files, verifies accepted JSONL against its receipt, and displays every inventory field locally. It includes correction and uncertain-request recovery. It does not approve mappings or write to a destination.
+This manual workflow checks each CSV against an approved Supplier Feeds profile, stops changed structures or rejected files, verifies accepted JSONL against its receipt, and displays every inventory field locally. It includes correction and uncertain-request recovery. It does not approve mappings or write to a destination.
 
 ## Requirements
 
