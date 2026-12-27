@@ -1,16 +1,16 @@
 # Review recurring supplier CSV imports
 
-The owner-approved November 8 workflow for existing n8n entry **20893** is [recurring-import-reviewed.n8n.json](https://github.com/founder-sweep/contentsweep-supplier-feed-examples/blob/main/recurring-import-reviewed.n8n.json). The candidate filename is an identical copy. Owner approval and publication of these examples do not establish acceptance into n8n’s template library.
+The owner-approved November 8 workflow for existing n8n entry **20893** is [recurring-import-reviewed.n8n.json](https://github.com/SameagolStudios/supplier-feed-examples/blob/main/recurring-import-reviewed.n8n.json). The candidate filename is an identical copy. Owner approval and publication of these examples do not establish acceptance into n8n’s template library.
 
-This manual workflow checks each CSV against an approved ContentSweep profile, stops changed structures or rejected files, verifies accepted JSONL against its receipt, and displays every inventory field locally. It includes correction and uncertain-request recovery. It does not approve mappings or write to a destination.
+This manual workflow checks each CSV against an approved Supplier Feeds profile, stops changed structures or rejected files, verifies accepted JSONL against its receipt, and displays every inventory field locally. It includes correction and uncertain-request recovery. It does not approve mappings or write to a destination.
 
 ## Requirements
 
 - Tested on **self-hosted n8n 2.42.5**, using built-in nodes. No community nodes, sub-workflows, local input files or pinned execution data are needed. Cloud compatibility has not been qualified.
 - Permit the built-in `crypto` module with `NODE_FUNCTION_ALLOW_BUILTIN=crypto` in n8n and its task runner; see [n8n's module instructions](https://docs.n8n.io/hosting/configuration/configuration-examples/modules-in-code-node/).
-- An existing verified [Supplier Feeds organization](https://mcp.contentsweep.ai/account/sign-in?product=supplier-feeds), its API key and an approved profile matching your CSV. Use the application or [first-import recipe](https://github.com/founder-sweep/contentsweep-supplier-feed-examples/blob/main/approved-import.n8n.json) to review field meanings, identifier types, decimal locale, currency and contract, then approve the exact profile hash. The recurring workflow never performs that approval.
+- An existing verified [Supplier Feeds organization](https://mcp.contentsweep.ai/account/sign-in?product=supplier-feeds), its API key and an approved profile matching your CSV. Use the application or [first-import recipe](https://github.com/SameagolStudios/supplier-feed-examples/blob/main/approved-import.n8n.json) to review field meanings, identifier types, decimal locale, currency and contract, then approve the exact profile hash. The recurring workflow never performs that approval.
 
-For the synthetic test, [profile.json](https://github.com/founder-sweep/contentsweep-supplier-feed-examples/blob/main/profile.json) declares the exact mapping and contract: `product_code` → text `sku`, `product_name` → text `title`, `unit_price` → comma-decimal string `price`, `currency` → EUR `currency`, and `available` → nonnegative integer `stock`; `sku` must be unique. Review these decisions in the application before approving the fixture profile. Other feeds need their own reviewed decisions.
+For the synthetic test, [profile.json](https://github.com/SameagolStudios/supplier-feed-examples/blob/main/profile.json) declares the exact mapping and contract: `product_code` → text `sku`, `product_name` → text `title`, `unit_price` → comma-decimal string `price`, `currency` → EUR `currency`, and `available` → nonnegative integer `stock`; `sku` must be unique. Review these decisions in the application before approving the fixture profile. Other feeds need their own reviewed decisions.
 
 ## Connect and configure
 
@@ -60,4 +60,4 @@ The template accepts flat UTF-8 CSV. Service bounds are 10 MiB, 50,000 records a
 
 The example is owned synthetic data. The output remains local; configure any real destination separately. [Integration details](https://mcp.contentsweep.ai/imports/integrate) · [Privacy](https://mcp.contentsweep.ai/imports/privacy).
 
-For this version’s checksum, imported test results and screenshots, see [the review record](https://github.com/founder-sweep/contentsweep-supplier-feed-examples/blob/main/N8N_REVIEW.md). The current provider state is recorded in [n8n-submission-status.json](https://github.com/founder-sweep/contentsweep-supplier-feed-examples/blob/main/n8n-submission-status.json); submission and acceptance are separate events.
+For this version’s checksum, imported test results and screenshots, see [the review record](https://github.com/SameagolStudios/supplier-feed-examples/blob/main/N8N_REVIEW.md). The current provider state is recorded in [n8n-submission-status.json](https://github.com/SameagolStudios/supplier-feed-examples/blob/main/n8n-submission-status.json); submission and acceptance are separate events.
