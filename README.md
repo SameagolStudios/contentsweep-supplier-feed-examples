@@ -27,6 +27,117 @@ Hosted engine feeds-1.0; MCP server reports 1.1.0 and the existing active Regist
 
 Turn recurring supplier CSV/JSONL into an approved destination schema, validate the complete file, and stop for review when its source structure changes.
 
+## Did my import pick up last week's supplier file?
+
+A worker can pick up a valid output and its matching receipt from the wrong week. The checksum passes, but the shop still shows 12 lamps when the supplier has 13.
+
+Open the [Supplier Feeds sample](https://sameagolstudios.com/imports/demo) in your browser and select **Download sample files**. Save it as `demo.zip`. Use the [setup guide](https://sameagolstudios.com/imports/docs) to follow the two deliveries and the changed header.
+
+<details>
+<summary>Check the sample locally with Python 3.12</summary>
+
+Save this as `check_delivery.py` beside the ZIP. The sample has input files and a recorded result in `expected.json`. The script verifies the input hashes, reconstructs compact JSON Lines from the recorded rows in the original field order, then compares each row with its supplier CSV. It reads only the sample and uses the Python standard library.
+
+```python
+"""Compare the two recorded supplier outputs with the CSVs in the public demo."""
+import csv
+import hashlib
+import io
+import json
+import sys
+from zipfile import BadZipFile, ZipFile
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check(archive):
+    def read(name):
+        return archive.read(name)
+
+    def source(name):
+        text = read(f"fixtures/{name}.csv").decode("utf-8")
+        return csv.DictReader(io.StringIO(text, newline=""))
+
+    evidence = json.loads(read("expected.json"))
+    require(evidence["product"] == "Supplier Feeds" and evidence["synthetic"] is True, "wrong demo")
+    for filename in ("supplier.csv", "later.csv", "drift.csv", "profile.json"):
+        actual = hashlib.sha256(read("fixtures/" + filename)).hexdigest()
+        require(actual == evidence["fixtures_sha256"][filename], "fixture changed")
+    result = evidence["result"]
+    require(result["same_approved_profile"] is True, "profile reuse unconfirmed")
+    first, later = result["deliveries"]
+
+    def output(receipt, case):
+        require(receipt["case"] == case and receipt["retry_same_job"] is True, "check retry")
+        rows = receipt["rows"]
+        require(receipt["report"]["verdict"] == "passed", "check report")
+        keys = ("sku", "title", "price", "currency", "stock")
+        # Recreate this sample's compact JSONL in the recorded output field order.
+        lines = [json.dumps({k: row[k] for k in keys}, separators=(",", ":")) for row in rows]
+        raw = ("\n".join(lines) + "\n").encode("utf-8")
+        require(hashlib.sha256(raw).hexdigest() == receipt["output_sha256"], "output changed")
+        require(len(rows) == 2 and all(type(r["stock"]) is int for r in rows), "check row types")
+        return rows
+
+    def expected(name):
+        # Only the published fixture uses these headers and this decimal convention.
+        records = source(name)
+        fields = ["product_code", "product_name", "unit_price", "currency", "available"]
+        require(records.fieldnames == fields, "unexpected input header")
+        rows = list(records)
+        require(all(None not in r and None not in r.values() for r in rows), "ragged CSV")
+        return [dict(sku=r["product_code"], title=r["product_name"], currency=r["currency"],
+                     price=r["unit_price"].replace(",", "."), stock=int(r["available"]))
+                for r in rows]
+
+    old, new = output(first, "first"), output(later, "later")
+    today = expected("later")
+    require(old == expected("supplier") and new == today, "delivery mismatch")
+    require(old != today, "stale control did not detect a difference")
+    require(old[0] == dict(new[0], stock=12) and new[0]["stock"] == 13 and old[1] == new[1],
+            "unexpected change between deliveries")
+    require((new[0]["sku"], new[0]["price"], new[0]["currency"]) == ("000123", "19.90", "EUR"),
+            "identifier, price or currency changed")
+    header = source("drift").fieldnames
+    require(header == ["vendor_sku", *source("supplier").fieldnames[1:]], "unexpected header")
+    require(result["drift"]["status"] == "review_required", "review stop missing")
+    require(result["drift"]["source_structure"]["fields"] == sorted(header), "check drift report")
+    print("Matched both outputs | SKU 000123 | EUR 19.90 | stock 12 -> 13")
+    print("Stale pair rejected | first output has 12, later CSV requires 13")
+    print("Recorded decisions | same job on exact retry | vendor_sku needs review")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python3.12 check_delivery.py demo.zip")
+    try:
+        with ZipFile(sys.argv[1]) as demo:
+            check(demo)
+    except (BadZipFile, OSError, KeyError, TypeError, ValueError, csv.Error) as error:
+        sys.exit(f"Check stopped: {error}")
+```
+
+```sh
+python3.12 check_delivery.py demo.zip
+```
+
+</details>
+
+Expected output
+
+```text
+Matched both outputs | SKU 000123 | EUR 19.90 | stock 12 -> 13
+Stale pair rejected | first output has 12, later CSV requires 13
+Recorded decisions | same job on exact retry | vendor_sku needs review
+```
+
+The first output has a valid recorded digest, yet it fails the comparison against the later file. The stock count changed even though both prices and row counts stayed the same. If `product_code` becomes `vendor_sku`, ask the owner of the mapping to confirm its meaning before proceeding.
+
+This exercise checks the internal consistency of two synthetic deliveries. The ZIP has no original output files. Rebuilding the example's JSON Lines cannot prove which bytes a real worker received or whether a live job ran. Identical deliveries would need independent job evidence.
+
 [Review a sample delivery](https://sameagolstudios.com/imports/demo) and compare the [normalized row](normalized-example.jsonl) with the [source file](supplier.csv). Review the field mapping before running an evaluation.
 
 Historical recipe evidence records n8n 2.42.5 and an HTTPS first-import proof. Current recurring-template testing and screenshots are in the [review record](N8N_REVIEW.md). Keep existing entry 20893 rather than creating another submission.
