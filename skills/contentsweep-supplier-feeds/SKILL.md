@@ -29,11 +29,11 @@ Five trials once per verified organization; $20 per ten completed evaluations or
 
 ## First example
 
-Use supplier.csv and profile.json from the public examples repository, preserving SKU 000123 and decimal string 19.90. Follow https://mcp.contentsweep.ai/imports/workflows for first approval, compatible reuse, structural drift, rejection, corrected replay and recovery with the original quote/key. The reviewed recurring-import-reviewed.json workflow is inactive on import, checks output hashes and produces a local inventory preview. Configure owned synthetic output only; do not enable a real destination merely to test setup.
+Use supplier.csv and profile.json from the public examples repository, preserving SKU 000123 and decimal string 19.90. Follow https://github.com/SameagolStudios/supplier-feed-examples/blob/main/RECURRING_IMPORT_GUIDE.md for first approval, compatible reuse, structural drift, rejection, corrected replay and recovery with the original quote/key. The reviewed recurring-import-reviewed.n8n.json workflow is inactive on import, checks output hashes and produces a local inventory preview. Configure owned synthetic output only; do not enable a real destination merely to test setup.
 
 ## Optional account and funding workflow
 
-The operator verifies email at https://mcp.contentsweep.ai/account/sign-in?product=supplier-feeds&source=agent-skill&channel=skills&asset=contentsweep-supplier-feeds&campaign=agent-growth-v1 and creates an organization API key. Keep CONTENTSWEEP_API_KEY private. Streamable HTTP MCP: https://mcp.contentsweep.ai/v1/feeds/mcp/ with X-API-Key. All requests, including initialization/tools/list, need authentication. Anonymous 401 is expected. No OAuth or machine payments are enabled.
+Studio signup is private. For an existing organization, use its authorized key only on its original host. Keep CONTENTSWEEP_API_KEY private. Streamable HTTP MCP: https://mcp.contentsweep.ai/v1/feeds/mcp/ with X-API-Key. All requests, including initialization/tools/list, need authentication. Anonymous 401 is expected. No OAuth or machine payments are enabled.
 
 Five trials once per verified organization. $20 buys ten evaluations; the optional $99/month offer includes 100 evaluations. A completed rejection also uses one evaluation. Previews, unsupported inputs and platform failures do not consume evaluations. No automatic overages. Hand the operator https://mcp.contentsweep.ai/imports/app?source=agent-skill for funding; purchases need approval of displayed terms. Do not buy automatically or reuse Quality credits.
 
@@ -43,7 +43,7 @@ Five trials once per verified organization. $20 buys ten evaluations; the option
 
 Accepted JSONL and job receipts for both deliveries, a review decision for the changed header, and the original job on an exact retry.
 
-[Example inputs, setup and recorded output](https://mcp.contentsweep.ai/imports/integrate#workflow-handoff).
+[Setup guide](https://sameagolstudios.com/imports/docs) · [Sample inputs and results](https://sameagolstudios.com/imports/demo) · [Synthetic ZIP](https://mcp.sameagolstudios.com/imports/demo/demo.zip)
 
 [Open the published n8n template](https://n8n.io/workflows/20893-validate-and-normalize-product-feeds-with-contentsweep-feeds-api/)
 
