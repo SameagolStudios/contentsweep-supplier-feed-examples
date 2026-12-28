@@ -4,7 +4,7 @@
   "description": "Map and validate recurring flat supplier catalogs with approved profiles and drift checks.",
   "title": "ContentSweep Supplier Feeds",
   "repository": {
-    "url": "https://github.com/founder-sweep/contentsweep-supplier-feed-examples",
+    "url": "https://github.com/SameagolStudios/supplier-feed-examples",
     "source": "github"
   },
   "version": "1.1.1",

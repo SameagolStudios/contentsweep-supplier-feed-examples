@@ -1,6 +1,8 @@
 # Supplier Feeds examples
 
-[Sameagol Studios](https://sameagolstudios.com/imports) · [Setup guide](https://sameagolstudios.com/imports/docs) · [Sample run](https://sameagolstudios.com/imports/demo)
+[Sameagol Studios](https://sameagolstudios.com/imports) · [Setup guide](https://sameagolstudios.com/imports/docs) · [Sample run](https://sameagolstudios.com/imports/demo) · [Synthetic sample ZIP](https://mcp.sameagolstudios.com/imports/demo/demo.zip)
+
+The Studio sample uses synthetic data and needs no account. Studio signup is private. The hosted instructions below apply to existing organizations. Keep credentials on the service that issued them.
 
 <!-- contentsweep-proven-capability:begin -->
 > Reuse last week’s approved supplier mapping on this week’s delivery.
@@ -11,23 +13,21 @@ Flat CSV/JSONL, approved mappings, 10 MiB, 50,000 records, 100 fields. No automa
 
 Two compatible deliveries reuse one approved profile, preserve SKU 000123 and price 19.90, verify complete output hashes, and stop changed headers. Exact retries reuse the original job.
 
-[Set up the handoff](https://mcp.contentsweep.ai/imports/integrate#workflow-handoff) · [Runnable workflow](https://mcp.contentsweep.ai/imports/workflows) · [Recorded output](https://mcp.contentsweep.ai/imports/demos/recurring-profile/expected.json) · [Synthetic demo](https://mcp.contentsweep.ai/imports/demos/recurring-profile)
+[Setup guide](https://sameagolstudios.com/imports/docs) · [Workflow example](recurring-import-reviewed.n8n.json) · [Recorded output](demo/expected.json)
 <!-- contentsweep-proven-capability:end -->
 
 
 <!-- agent-current-status:start -->
-## Current status — November 8, 2026
+## Release notes — November 8, 2026
 
 Hosted engine feeds-1.0; MCP server reports 1.1.0 and the existing active Registry descriptor is 1.1.1. These version labels describe different artifacts. Five trials once per verified organization; $20/10 evaluations or $99/month for 100. Existing organization key required. The owner approved the corrected n8n workflow and documentation on November 8. Download [the reviewed workflow](recurring-import-reviewed.n8n.json) and follow [the setup guide](RECURRING_IMPORT_GUIDE.md). [Published n8n template #20893](https://n8n.io/workflows/20893-validate-and-normalize-product-feeds-with-contentsweep-feeds-api/) · [Submission history](N8N_SUBMISSION.md)
 
-[Agent setup](https://mcp.contentsweep.ai/imports/integrate) · [Product skill](https://mcp.contentsweep.ai/imports/SKILL.md) · [Task-to-tool reference](https://mcp.contentsweep.ai/imports/agent-assets/TOOL_REFERENCE.md). Skills support Codex and Claude Code and grant no upload, business-meaning approval, spending or destination-write permission. Historical test notes below retain their original scope; synthetic/internal qualification is not paid adoption.
+[Agent setup](skills/contentsweep-supplier-feeds/AGENT_SETUP.md) · [Product skill](skills/contentsweep-supplier-feeds/SKILL.md) · [Task-to-tool reference](skills/contentsweep-supplier-feeds/TOOL_REFERENCE.md). Skills support Codex and Claude Code and grant no upload, business-meaning approval, spending or destination-write permission. The historical tests used synthetic examples.
 <!-- agent-current-status:end -->
 
 Turn recurring supplier CSV/JSONL into an approved destination schema, validate the complete file, and stop for review when its source structure changes.
 
-[Run the sample import](https://mcp.contentsweep.ai/account/sign-in?product=supplier-feeds&source=github&channel=repository&asset=recurring-profile&campaign=supplier-first-import) in the browser. Verify your email, prepare the two-row sample, review the mapping, and explicitly start the evaluation. You can use a trial credit and inspect the normalized JSONL and receipt before trying your own CSV.
-
-[Offer and synthetic demo](https://mcp.contentsweep.ai/imports) · [Integration guide](https://mcp.contentsweep.ai/imports/integrate) · [Request a pilot](https://mcp.contentsweep.ai/imports/pilot?source=github-examples)
+[Review a sample delivery](https://sameagolstudios.com/imports/demo) and compare the [normalized row](normalized-example.jsonl) with the [source file](supplier.csv). Review the field mapping before running an evaluation.
 
 Historical recipe evidence records n8n 2.42.5 and an HTTPS first-import proof. Current recurring-template testing and screenshots are in the [review record](N8N_REVIEW.md). Keep existing entry 20893 rather than creating another submission.
 
@@ -57,22 +57,21 @@ MCP endpoint: https://mcp.contentsweep.ai/v1/feeds/mcp/ (Streamable HTTP). Authe
 
 The service is [published in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.contentsweep%2Fsupplier-feeds/versions/latest). Registry inclusion makes the descriptor available to clients that use that registry; configuring a client and obtaining account access are separate steps.
 
-## Release publication
+## Release verification
 
-The Publish verified MCP release action runs on feeds-v* tags and manual dispatch. The tag must match the reviewed version in server.json. It checks inactive example workflows, fixture output, deployed readiness and capability bounds, and the official descriptor schema. The official publisher is pinned to v1.8.1 with its SHA256 checksum. A domain-scoped Ed25519 secret is held in the contentsweep-distribution GitHub environment. Publication is read back from the registry; rerunning an identical version verifies it without another mutation, and conflicting immutable versions fail. Version updates still require a reviewed release; this action does not deploy the service.
+The verification workflow checks the examples, Studio sample checksum and descriptor on manual dispatch or a matching release tag. Run `python publish-registry.py --verify-only` to check the active 1.1.1 entry. The published record retains the original repository address. The local descriptor points to the transferred repository. Both checks are read-only.
 
-For existing Creator Hub entry 20893, use [the submission record](N8N_SUBMISSION.md) and the exact reviewed workflow. Other templates remain on hold until this entry is approved.
+See the [submission record](N8N_SUBMISSION.md) for the published supplier workflow.
 
 Example assets are published under Apache-2.0. The hosted service is operated separately. No customer files, contacts, keys, or private marketing records are included.
 
 ## Run the second delivery
 
-Open [n8n template #20893](https://n8n.io/workflows/20893-validate-and-normalize-product-feeds-with-contentsweep-feeds-api/). The template is free to import. Hosted evaluation uses the credits on your verified organization. Start with an approved delivery, then reuse its profile on the next compatible file. Keep the original evaluation identity for a retry and send a changed header back for operator review. [Run the two-delivery example](https://mcp.contentsweep.ai/imports/workflows)
+Open [n8n template #20893](https://n8n.io/workflows/20893-validate-and-normalize-product-feeds-with-contentsweep-feeds-api/). The template is free to import. Hosted evaluation uses credits from your verified organization. Start with an approved delivery, then reuse its profile on the next compatible file. Keep the original evaluation identity for a retry and send a changed header back for operator review. [Run the two-delivery example](RECURRING_IMPORT_GUIDE.md)
 
 ## Recurring imports and recovery
 
-Follow the [worked example](https://mcp.contentsweep.ai/imports/workflows) or the
-[repository walkthrough](RECURRING_IMPORT_GUIDE.md) for approved-profile reuse,
+Follow the [repository walkthrough](RECURRING_IMPORT_GUIDE.md) for approved-profile reuse,
 structural drift, rejection, genuinely corrected replay and uncertain-request
 recovery. Download [the reviewed recurring workflow](recurring-import-reviewed.n8n.json).
 It checks the complete output hash and presents a local inventory preview without
@@ -113,7 +112,7 @@ Follow [client installation and recovery](CLIENTS.md). Native configuration exam
 
 Reuse a supplier mapping and stop structural drift.
 
-[Public walkthrough](https://mcp.contentsweep.ai/imports/demos/recurring-profile) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
+[Sample walkthrough](https://sameagolstudios.com/imports/demo) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->

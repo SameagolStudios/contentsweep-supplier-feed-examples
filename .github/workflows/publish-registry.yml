@@ -1,4 +1,4 @@
-name: Publish verified MCP release
+name: Verify Sameagol Studios MCP release
 on:
   push:
     tags: ['feeds-v*']
@@ -6,12 +6,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: contentsweep-mcp-registry
+  group: sameagol-studios-mcp-registry
   cancel-in-progress: false
 jobs:
-  publish:
+  verify:
+    if: github.repository == 'SameagolStudios/supplier-feed-examples' && github.repository_id == '1410966870'
     runs-on: ubuntu-latest
-    environment: contentsweep-distribution
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -39,15 +39,15 @@ jobs:
           row = json.loads(Path('normalized-example.jsonl').read_text().splitlines()[0])
           assert row['sku'] == '000123' and row['price'] == '19.90'
           PYTHON
-          curl --fail --silent --show-error --max-time 25 https://mcp.contentsweep.ai/health/ready
-          curl --fail --silent --show-error --max-time 25 https://mcp.contentsweep.ai/imports/capabilities.json
+
+      - name: Check the Studio sample and registered release
+        run: |
+          curl --fail --silent --show-error --max-time 25 https://mcp.sameagolstudios.com/imports/demo/demo.zip -o sample.zip
+          echo 'a6d8bde8e30eb2102609290b2d7e83fc1ea1945a0c92fa4fb9c56a57027727de  sample.zip' | sha256sum --check
+          python publish-registry.py --verify-only
       - name: Install checksum-pinned official publisher
         run: |
           curl --fail --location --silent --show-error --max-time 60 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
           echo 'a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  publisher.tar.gz' | sha256sum --check
           tar xzf publisher.tar.gz mcp-publisher
           ./mcp-publisher validate server.json
-      - name: Publish or verify the immutable version
-        env:
-          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
-        run: python publish-registry.py
