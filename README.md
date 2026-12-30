@@ -27,6 +27,27 @@ Hosted engine feeds-1.0; MCP server reports 1.1.0 and the existing active Regist
 
 Turn recurring supplier CSV/JSONL into an approved destination schema, validate the complete file, and stop for review when its source structure changes.
 
+## Should n8n import a file after the supplier renames a column?
+
+Pause the import even when the values look familiar. In the [supplier sample](https://sameagolstudios.com/imports/demo), the desk lamp has the same six-digit code in two files. Only one file matches the reviewed profile.
+
+Download the sample ZIP, extract it and run this from the directory containing `fixtures`. This reads the inputs and the recorded decision offline.
+
+```python
+import csv, json
+from pathlib import Path
+
+for name in ("later", "drift"):
+    with Path("fixtures", name + ".csv").open(newline="") as f:
+        header, first = list(csv.reader(f))[:2]
+    print(header[0], first[0], first[-1])
+print(json.loads(Path("expected.json").read_text())["result"]["drift"]["status"])
+```
+
+The two lines are `product_code 000123 13` and `vendor_sku 000123 12`. The recorded decision is `review_required`. The later delivery passes with two rows. With the changed header, the old profile stops before evaluating any rows. A stock of 12 is still just an input.
+
+In n8n, route that stop to a reviewer before the stock update. Ask whether the new field really identifies the same product. In a copy of this synthetic file, restoring the agreed header and checking again produces SKU `000123` with stock 12. For a real format change, get a corrected export or review the new mapping. Keep the original delivery intact.
+
 ## Did my import pick up last week's supplier file?
 
 A worker can pick up a valid output and its matching receipt from the wrong week. The checksum passes, but the shop still shows 12 lamps when the supplier has 13.
