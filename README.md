@@ -248,3 +248,29 @@ Reuse a supplier mapping and stop structural drift.
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->
+
+## Do two supplier deliveries still refer to the same SKU?
+
+A stock-only update should replace the count for an existing SKU. A spreadsheet that converts `000123` to `123` changes the key before that decision is made. Use the two deliveries in the [supplier demo](https://sameagolstudios.com/imports/demo) to compare them without touching a store.
+
+Run this with Python 3 from the extracted demo directory.
+
+```python
+import csv
+from decimal import Decimal
+from pathlib import Path
+
+def read_stock(name):
+    with Path("fixtures", name + ".csv").open(newline="") as source:
+        return {row["product_code"]: row for row in csv.DictReader(source)}
+
+before, after = read_stock("supplier"), read_stock("later")
+for sku, current in after.items():
+    original = before[sku]
+    price = Decimal(current["unit_price"].replace(",", "."))
+    print(sku, format(price, ".2f"), original["available"], current["available"])
+```
+
+The lamp is still `000123`, at `19.90` EUR, while stock moves from 12 to 13. The reading light stays at eight. The reviewed demo profile copies the key as text, converts a comma-decimal price to a decimal string and converts the stock to an integer. Keep those types separate. Preview the later export against the reviewed profile and match on the original SKU before letting n8n update inventory. If a supplier really changes the key, get the identity mapping reviewed first.
+
+[Download the supplier fixtures and profile](https://sameagolstudios.com/imports/demo).
