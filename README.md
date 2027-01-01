@@ -274,3 +274,29 @@ for sku, current in after.items():
 The lamp is still `000123`, at `19.90` EUR, while stock moves from 12 to 13. The reading light stays at eight. The reviewed demo profile copies the key as text, converts a comma-decimal price to a decimal string and converts the stock to an integer. Keep those types separate. Preview the later export against the reviewed profile and match on the original SKU before letting n8n update inventory. If a supplier really changes the key, get the identity mapping reviewed first.
 
 [Download the supplier fixtures and profile](https://sameagolstudios.com/imports/demo).
+
+## Should n8n choose one of two stock rows with the same supplier SKU?
+
+The [supplier sample](https://sameagolstudios.com/imports/demo) uses a contract that requires unique output SKUs. If a later export contains two rows for the desk lamp, choosing the last row would hide a supplier conflict. The order of rows in a file does not establish which count is current.
+
+From the extracted sample run this Python 3 example. It adds a conflicting row in memory and lists the input records that would need review.
+
+```python
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+with Path("fixtures", "later.csv").open(newline="") as source:
+    rows = list(csv.DictReader(source))
+rows.append(dict(rows[0], available="99"))
+counts = defaultdict(list)
+for number, row in enumerate(rows, start=1):
+    counts[row["product_code"]].append((number, row["available"]))
+for sku, values in counts.items():
+    if len(values) > 1:
+        print(sku, values)
+```
+
+Expect `000123 [(1, '13'), (3, '99')]`, where the numbers are data records excluding the header. Adding the conflicting row to the sample also stops normalization under `unique-sku`. Hold the delivery for a corrected file or an explicit rule approved by the source owner. Ask whether records are duplicates or distinct stock locations. If they represent separate locations, keep that field in the reviewed key or aggregation plan before enabling an inventory update.
+
+[Download the profile and later delivery](https://sameagolstudios.com/imports/demo).
